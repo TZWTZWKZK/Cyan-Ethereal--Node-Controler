@@ -1,7 +1,7 @@
 # Cyan-Ethereal青玄 - Graph Link Demo
 
 一个极简的“图谱”Web Demo，目标是实现：**节点单点后按住拖动即可产生关联的带箭头连线**，松开到另一个节点时创建关联。
-image.png
+![图片说明](/.data/node.png)
 ## 使用方式
 
 - **方式 A（推荐，支持“数据库+跨端同步”）**：启动内置服务端（会把数据保存到 `.data/graph-db.json`，并用 WebSocket 同步到其他端）
