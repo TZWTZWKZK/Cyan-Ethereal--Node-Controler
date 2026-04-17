@@ -1,0 +1,20 @@
+{
+  "name": "obsidianplus-graph-link-demo",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "dependencies": {
+    "express": "^5.1.0",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  },
+  "scripts": {
+    "dev": "node ./server.mjs",
+    "dev:watch": "nodemon --watch . --ext mjs,js,css,html,json --exec \"node ./server.mjs\"",
+    "dev:static": "npx --yes http-server -p 5173 -c-1 .",
+    "dev:static:watch": "nodemon --watch . --ext js,css,html --exec \"npx --yes http-server -p 5173 -c-1 .\"",
+    "start": "node ./server.mjs"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+
+# server-side persisted db
+.data/graph-db.json
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/
+

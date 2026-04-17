@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ObsidianPlus - Graph Link Demo</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar" id="topbar">
+        <div class="topbar__left">
+          <div class="brand">Graph</div>
+          <div class="hint">
+            从节点中心圆点拖动：拉线连接｜Ctrl+按住圆点拖动：移动节点｜空白处双击：新增节点｜连线命中区在节点之上，便于点选
+          </div>
+        </div>
+        <div class="topbar__right">
+          <select id="graphSelect" class="select" aria-label="选择图文件"></select>
+          <button id="btnNewGraph" class="btn" type="button">新建图文件</button>
+          <button id="btnAddNode" class="btn" type="button">新增节点(Tab)</button>
+          <button id="btnDeleteNode" class="btn" type="button" disabled>删除节点(Delete)</button>
+          <button id="btnDeleteEdge" class="btn" type="button" disabled>删除关联线(Delete)</button>
+          <button id="btnReset" class="btn" type="button">重置示例</button>
+          <button id="btnExport" class="btn btn--primary" type="button">导出 JSON</button>
+          <button id="btnExportSql" class="btn" type="button">导出 SQL</button>
+          <button id="btnToggleTopbar" class="btn" type="button">收起顶部</button>
+        </div>
+      </header>
+
+      <main class="main">
+        <aside class="layers" aria-label="layers">
+          <div class="layers__title">图层</div>
+          <div class="layers__list" id="layersList"></div>
+
+          <div class="layers__titleRow">
+            <div class="layers__title">力场层</div>
+            <button id="btnApplyForcefield" class="btn btn--sm" type="button">施加力场</button>
+          </div>
+          <div class="forceCreatePanel" id="forceCreatePanel" aria-label="选择力场边界形状">
+            <button id="btnForceRect" class="btn btn--sm" type="button">方形</button>
+            <button id="btnForceCircle" class="btn btn--sm" type="button">圆形</button>
+          </div>
+          <div class="layers__list" id="forcefieldsList"></div>
+          <div class="forceEditor" id="forcefieldEditor" aria-label="力场编辑"></div>
+        </aside>
+
+        <section class="stage" id="stage" aria-label="graph stage">
+          <svg class="wires" id="wires" aria-hidden="true">
+            <defs>
+              <marker
+                id="arrow"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="5"
+                markerHeight="5"
+                orient="auto-start-reverse"
+              >
+                <path d="M 1 1 L 9 5 L 1 9 z" fill="currentColor"></path>
+              </marker>
+            </defs>
+            <g id="edges"></g>
+            <g id="ghost"></g>
+          </svg>
+          <div class="nodes" id="nodes" aria-label="nodes layer"></div>
+          <svg class="wires wires--hits" id="wiresHits" aria-hidden="true">
+            <g id="edgesHit"></g>
+          </svg>
+        </section>
+
+        <aside class="panel" id="panel" aria-label="database view">
+          <div class="panel__titleRow">
+            <div class="panel__title">数据库视图（本地保存）</div>
+            <button id="btnTogglePanel" class="btn btn--sm" type="button">收起</button>
+          </div>
+          <div class="panel__section">
+            <div class="panel__sectionTitle">graphs</div>
+            <pre class="panel__pre" id="dbGraphs"></pre>
+          </div>
+          <div class="panel__section">
+            <div class="panel__sectionTitle">nodes</div>
+            <pre class="panel__pre" id="dbNodes"></pre>
+          </div>
+          <div class="panel__section">
+            <div class="panel__sectionTitle">edges</div>
+            <pre class="panel__pre" id="dbEdges"></pre>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="footer">
+        <div class="footer__left">
+          提示：导出会复制到剪贴板（如果浏览器允许）。
+        </div>
+        <div class="footer__right" id="status">就绪</div>
+      </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
